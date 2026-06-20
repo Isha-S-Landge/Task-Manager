@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>&#x2713; Task <span>Manager</span></h1>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Total</div>
+      <div class="stat-val" id="s-total">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Done</div>
+      <div class="stat-val" id="s-done">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Pending</div>
+      <div class="stat-val" id="s-pending">0</div>
+    </div>
+  </div>
+
+  <!-- Overdue Reminder -->
+  <div id="reminder-bar" class="reminder-bar">
+    ⚠️ <span id="reminder-text"></span>
+  </div>
+
+  <!-- Add Task Form -->
+  <div class="add-form">
+    <h2>Add New Task</h2>
+    <div class="title-input">
+      <input type="text" id="task-title" placeholder="Enter task title..." />
+    </div>
+    <div class="form-row">
+      <select id="task-priority">
+        <option value="high">🔴 High Priority</option>
+        <option value="medium" selected>🟡 Medium Priority</option>
+        <option value="low">🟢 Low Priority</option>
+      </select>
+      <select id="task-category">
+        <option value="Work">💼 Work</option>
+        <option value="Study">📚 Study</option>
+        <option value="Personal">🏠 Personal</option>
+        <option value="Other">📌 Other</option>
+      </select>
+      <input type="date" id="task-deadline" />
+    </div>
+    <button class="add-btn" onclick="addTask()">+ Add Task</button>
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+    <button class="filter-btn" onclick="setFilter('pending', this)">Pending</button>
+    <button class="filter-btn" onclick="setFilter('done', this)">Completed</button>
+    <button class="filter-btn" onclick="setFilter('high', this)">High Priority</button>
+    <button class="filter-btn" onclick="setFilter('overdue', this)">Overdue</button>
+  </div>
+
+  <!-- Task List -->
+  <div class="task-list" id="task-list"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
